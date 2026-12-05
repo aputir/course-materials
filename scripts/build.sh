@@ -1,6 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 project_root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+# Refuse to compile with a Typst older than the dorost package requires.
+typst_manifest="$project_root/packages/local/dorost/0.2.1/typst.toml"
+typst_required="$(sed -n 's/^compiler = "\([^"]*\)"$/\1/p' "$typst_manifest")"
+if [[ -z "$typst_required" ]]; then
+  printf 'Error: cannot read the required Typst version from %s\n' "$typst_manifest" >&2
+  exit 1
+fi
+if ! command -v typst >/dev/null 2>&1; then
+  printf 'Typst >= %s required (typst not found). Install from https://github.com/typst/typst/releases\n' "$typst_required" >&2
+  exit 1
+fi
+typst_found="$(typst --version 2>/dev/null | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sed -n 1p)" || true
+typst_lowest="$(printf '%s\n' "$typst_required" "$typst_found" | sort -V | sed -n 1p)"
+if [[ -z "$typst_found" || "$typst_lowest" != "$typst_required" ]]; then
+  printf 'Typst >= %s required (found %s). Install from https://github.com/typst/typst/releases\n' "$typst_required" "${typst_found:-unknown}" >&2
+  exit 1
+fi
 mkdir -p "$project_root/output/pdf"
 # One registry owns selectors, entry sources, and output names.
 build_entries=(
@@ -13,6 +30,8 @@ build_entries=(
   'handout|src/templates/handout.typ|handout-template'
   'typography|src/examples/typography.typ|typography-proof'
   'slides|src/templates/slides.typ|slides-template'
+  'debugging-ai-handout|src/documents/debugging-ai-handout.typ|debugging-ai-handout'
+  'java-fundamentals-handout|src/documents/java-fundamentals-handout.typ|java-fundamentals-handout'
 )
 # This presentation is maintainer-local work and is not present in source clones.
 if [[ -f "$project_root/src/documents/evolution-ai-story.typ" ]]; then
