@@ -26,7 +26,7 @@
   #mvc-card(
     "لایه کنترل‌گر",
     [#en[Controller] | #code-inline("GameEngine")],
-    rgb("1B8755"),
+    diagram.controller,
     [هماهنگ‌کنندهٔ بازی: حلقهٔ بازی را ۶۰ بار در ثانیه اجرا می‌کند، فشردن کلیدها را دریافت می‌کند، برخوردها را حل می‌کند و به نما می‌گوید دوباره رسم کند.]
   )
 
@@ -34,7 +34,7 @@
 
   == مسیر داده در سه گام
   #block(
-    fill: rgb("FAFDFE"),
+    fill: diagram.paper,
     stroke: 0.5pt + colors.rule,
     radius: 3pt,
     inset: (x: 8pt, y: 5.5pt),

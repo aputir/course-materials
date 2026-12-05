@@ -34,6 +34,27 @@
   cover-brand: 22mm, cover-course: 5mm, cover-subtitle: 4mm,
   cover-rule: 6mm, cover-details: 10mm,
 )
+// Semantic palette for drawn diagrams: status colours named by meaning, with their tints.
+#let diagram = (
+  surface: rgb("F8FAFC"), surface-raised: rgb("F1F5F9"), paper: rgb("FAFDFE"),
+  text-strong: rgb("0F172A"), text-body: rgb("334155"),
+  info: rgb("0284C7"), info-strong: rgb("1D4ED8"), info-tint: rgb("F0F9FF"), info-wash: rgb("EFF6FF"),
+  success: rgb("059669"), success-deep: rgb("065F46"), success-bright: rgb("10B981"),
+  success-tint: rgb("ECFDF5"), success-wash: rgb("E6FDF1"), success-fill: rgb("D1FAE5"),
+  success-surface: rgb("F7FEFA"),
+  warning: rgb("D97706"), warning-deep: rgb("B45309"), warning-bright: rgb("F59E0B"),
+  warning-tint: rgb("FFFBEB"), warning-fill: rgb("FEF3C7"), warning-surface: rgb("FFFDF7"),
+  danger: rgb("DC2626"), danger-tint: rgb("FEF2F2"), hazard: rgb("EF4444"), life-loss: rgb("E11D48"),
+  controller: rgb("1B8755"),
+)
+// Label sizes for the small text inside drawn diagrams; body and heading sizes stay in type-scale.
+#let diagram-type = (
+  legend: 3.8pt, micro: 4pt, hud: 4.4pt, hud-title: 4.8pt, symbol: 5.2pt,
+  note: 5.5pt, dimension: 5.6pt, gap-label: 5.8pt, measure: 6.0pt, label: 6.2pt,
+  transition: 6.5pt, detail: 6.8pt, bar: 7.2pt, state: 8.5pt,
+)
+// Stroke widths shared by drawn diagrams: lines and outlines, dimension ticks and frames.
+#let diagram-stroke = (line: 1.1pt, tick: 0.45pt, frame: 0.6pt)
 #let metadata-text(value) = {
   if type(value) == str { value }
   else if type(value) != content { str(value) }

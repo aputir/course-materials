@@ -3,15 +3,15 @@
 #let paddle-visual() = block(
   width: 100%,
   height: 64pt,
-  fill: rgb("F8FAFC"),
-  stroke: 0.6pt + colors.blue.lighten(50%),
+  fill: diagram.surface,
+  stroke: diagram-stroke.frame + colors.blue.lighten(50%),
   radius: 3pt,
   clip: true,
   [
     #set text(dir: ltr, font: english-font)
     // Canvas coordinate reference top-left
     #place(top + left, dx: 4pt, dy: 3pt)[
-      #text(font: body-font, size: 5.5pt, fill: colors.muted)[$(x, ۵۴۵)$]
+      #text(font: body-font, size: diagram-type.note, fill: colors.muted)[$(x, ۵۴۵)$]
     ]
 
     // Paddle rectangle
@@ -21,16 +21,16 @@
     #let py = 18pt
 
     #place(top + left, dx: px, dy: py,
-      rect(width: pw, height: ph, fill: colors.blue.lighten(85%), stroke: 1.1pt + colors.blue, radius: 2pt))
+      rect(width: pw, height: ph, fill: colors.blue.lighten(85%), stroke: diagram-stroke.line + colors.blue, radius: 2pt))
 
     // Dimension: Width 100 px
     #place(top + left, dx: px, dy: py - 7pt)[
-      #line(start: (0pt, 0pt), end: (pw, 0pt), stroke: 0.45pt + colors.blue)
-      #line(start: (0pt, -2pt), end: (0pt, 2pt), stroke: 0.45pt + colors.blue)
-      #line(start: (pw, -2pt), end: (pw, 2pt), stroke: 0.45pt + colors.blue)
+      #line(start: (0pt, 0pt), end: (pw, 0pt), stroke: diagram-stroke.tick + colors.blue)
+      #line(start: (0pt, -2pt), end: (0pt, 2pt), stroke: diagram-stroke.tick + colors.blue)
+      #line(start: (pw, -2pt), end: (pw, 2pt), stroke: diagram-stroke.tick + colors.blue)
     ]
     #place(top + left, dx: px + pw / 2 - 14pt, dy: py - 14pt)[
-      #text(dir: rtl, font: body-font, size: 6.2pt, fill: colors.blue, weight: "bold")[۱۰۰ پیکسل]
+      #text(dir: rtl, font: body-font, size: diagram-type.label, fill: colors.blue, weight: "bold")[۱۰۰ پیکسل]
     ]
 
     // Center Notch (cx)
@@ -38,17 +38,17 @@
       #line(start: (0pt, 0pt), end: (0pt, 4pt), stroke: 0.7pt + colors.ink)
     ]
     #place(top + left, dx: px + pw / 2 - 4pt, dy: py + 4pt)[
-      #text(size: 5.2pt, fill: colors.ink)[$c_x$]
+      #text(size: diagram-type.symbol, fill: colors.ink)[$c_x$]
     ]
 
     // Height dimension: 15 px
     #place(top + left, dx: px + pw + 22pt, dy: py + 2pt)[
-      #text(dir: rtl, font: body-font, size: 5.6pt, fill: colors.muted)[۱۵ پیکسل]
+      #text(dir: rtl, font: body-font, size: diagram-type.dimension, fill: colors.muted)[۱۵ پیکسل]
     ]
 
     // Horizontal Movement Range: [0, 700]
     #place(bottom + center, dy: -5pt)[
-      #text(dir: rtl, font: body-font, size: 6.0pt, fill: rgb("0F172A"), weight: "medium")[
+      #text(dir: rtl, font: body-font, size: diagram-type.measure, fill: diagram.text-strong, weight: "medium")[
         دامنه افقی: [#fa(0)، #fa(700)] پیکسل
       ]
     ]
@@ -58,8 +58,8 @@
 #let ball-visual() = block(
   width: 100%,
   height: 64pt,
-  fill: rgb("FFFDF7"),
-  stroke: 0.6pt + rgb("D97706").lighten(50%),
+  fill: diagram.warning-surface,
+  stroke: diagram-stroke.frame + diagram.warning.lighten(50%),
   radius: 3pt,
   clip: true,
   [
@@ -72,41 +72,41 @@
     // AABB Bounding Box (dashed square)
     #place(top + left, dx: bx - br - 1pt, dy: by - br - 1pt,
       rect(width: 2 * br + 2pt, height: 2 * br + 2pt,
-        stroke: (paint: rgb("D97706").lighten(40%), dash: "dashed", thickness: 0.5pt), radius: 1pt))
+        stroke: (paint: diagram.warning.lighten(40%), dash: "dashed", thickness: 0.5pt), radius: 1pt))
 
     // Ball circle
     #place(top + left, dx: bx - br, dy: by - br,
-      circle(radius: br, fill: rgb("FEF3C7"), stroke: 1.15pt + rgb("D97706")))
+      circle(radius: br, fill: diagram.warning-fill, stroke: 1.15pt + diagram.warning))
 
     // Center point
     #place(top + left, dx: bx - 1pt, dy: by - 1pt,
-      circle(radius: 1.2pt, fill: rgb("B45309")))
+      circle(radius: 1.2pt, fill: diagram.warning-deep))
 
     // Radius line and label (r = 8 with Persian 8)
     #place(top + left,
-      line(start: (bx, by), end: (bx + br, by), stroke: 0.7pt + rgb("B45309")))
+      line(start: (bx, by), end: (bx + br, by), stroke: 0.7pt + diagram.warning-deep))
     #place(top + left, dx: bx + 20pt, dy: by + 2pt)[
-      #text(dir: rtl, font: body-font, size: 5.6pt, fill: rgb("B45309"), weight: "bold")[شعاع ۸]
+      #text(dir: rtl, font: body-font, size: diagram-type.dimension, fill: diagram.warning-deep, weight: "bold")[شعاع ۸]
     ]
 
     // Velocity Vector arrow
     #place(top + left,
-      line(start: (bx, by), end: (bx + 26pt, by - 18pt), stroke: 1.1pt + rgb("D97706")))
+      line(start: (bx, by), end: (bx + 26pt, by - 18pt), stroke: diagram-stroke.line + diagram.warning))
     #place(top + left, dx: bx + 24pt, dy: by - 21pt)[
       #rotate(-35deg)[
-        #line(start: (-3pt, -2pt), end: (0pt, 0pt), stroke: 1.1pt + rgb("D97706"))
-        #line(start: (-3pt, 2pt), end: (0pt, 0pt), stroke: 1.1pt + rgb("D97706"))
+        #line(start: (-3pt, -2pt), end: (0pt, 0pt), stroke: diagram-stroke.line + diagram.warning)
+        #line(start: (-3pt, 2pt), end: (0pt, 0pt), stroke: diagram-stroke.line + diagram.warning)
       ]
     ]
 
     // Velocity label
     #place(top + left, dx: bx + 14pt, dy: by - 26pt)[
-      #text(dir: rtl, font: body-font, size: 6.0pt, fill: rgb("D97706"), weight: "bold")[تندی ۶.۰]
+      #text(dir: rtl, font: body-font, size: diagram-type.measure, fill: diagram.warning, weight: "bold")[تندی ۶.۰]
     ]
 
     // Diameter label
     #place(bottom + left, dx: 4pt, dy: -4pt)[
-      #text(dir: rtl, font: body-font, size: 5.6pt, fill: colors.muted)[قطر ۱۶ پیکسل؛ جعبه مرز ۱۶×۱۶]
+      #text(dir: rtl, font: body-font, size: diagram-type.dimension, fill: colors.muted)[قطر ۱۶ پیکسل؛ جعبه مرز ۱۶×۱۶]
     ]
   ]
 )
@@ -114,8 +114,8 @@
 #let brick-visual() = block(
   width: 100%,
   height: 64pt,
-  fill: rgb("F7FEFA"),
-  stroke: 0.6pt + rgb("059669").lighten(50%),
+  fill: diagram.success-surface,
+  stroke: diagram-stroke.frame + diagram.success.lighten(50%),
   radius: 3pt,
   clip: true,
   [
@@ -128,35 +128,35 @@
 
     // Intact Brick
     #place(top + left, dx: bx, dy: by,
-      rect(width: bw, height: bh, fill: rgb("D1FAE5"), stroke: 1.1pt + rgb("059669"), radius: 1.5pt))
+      rect(width: bw, height: bh, fill: diagram.success-fill, stroke: diagram-stroke.line + diagram.success, radius: 1.5pt))
     #place(top + left, dx: bx + 8pt, dy: by + 3pt)[
-      #text(dir: rtl, font: body-font, size: 6.2pt, fill: rgb("065F46"), weight: "bold")[۸۵ × ۲۵ پیکسل]
+      #text(dir: rtl, font: body-font, size: diagram-type.label, fill: diagram.success-deep, weight: "bold")[۸۵ × ۲۵ پیکسل]
     ]
 
     // Second Brick below showing gap
     #place(top + left, dx: bx, dy: by + bh + 6pt,
-      rect(width: bw, height: 10pt, fill: rgb("E6FDF1"), stroke: 0.8pt + rgb("10B981"), radius: 1.5pt))
+      rect(width: bw, height: 10pt, fill: diagram.success-wash, stroke: 0.8pt + diagram.success-bright, radius: 1.5pt))
 
     // Gap dimension line (6 px)
     #place(top + left, dx: bx + bw + 4pt, dy: by + bh)[
-      #line(start: (0pt, 0pt), end: (0pt, 6pt), stroke: 0.45pt + rgb("059669"))
-      #line(start: (-2pt, 0pt), end: (2pt, 0pt), stroke: 0.45pt + rgb("059669"))
-      #line(start: (-2pt, 6pt), end: (2pt, 6pt), stroke: 0.45pt + rgb("059669"))
+      #line(start: (0pt, 0pt), end: (0pt, 6pt), stroke: diagram-stroke.tick + diagram.success)
+      #line(start: (-2pt, 0pt), end: (2pt, 0pt), stroke: diagram-stroke.tick + diagram.success)
+      #line(start: (-2pt, 6pt), end: (2pt, 6pt), stroke: diagram-stroke.tick + diagram.success)
     ]
     #place(top + left, dx: bx + bw + 8pt, dy: by + bh - 1pt)[
-      #text(dir: rtl, font: body-font, size: 5.8pt, fill: rgb("059669"))[۶ پیکسل]
+      #text(dir: rtl, font: body-font, size: diagram-type.gap-label, fill: diagram.success)[۶ پیکسل]
     ]
 
     // Score Callout Badge
     #place(top + right, dx: -6pt, dy: 8pt)[
-      #box(fill: rgb("ECFDF5"), stroke: 0.5pt + rgb("059669"), inset: (x: 4pt, y: 2pt), radius: 2pt)[
-        #text(dir: rtl, font: body-font, size: 6.2pt, fill: rgb("065F46"), weight: "bold")[+۱۰۰ امتیاز]
+      #box(fill: diagram.success-tint, stroke: 0.5pt + diagram.success, inset: (x: 4pt, y: 2pt), radius: 2pt)[
+        #text(dir: rtl, font: body-font, size: diagram-type.label, fill: diagram.success-deep, weight: "bold")[+۱۰۰ امتیاز]
       ]
     ]
 
     // Matrix summary
     #place(bottom + center, dy: -4pt)[
-      #text(dir: rtl, font: body-font, size: 5.8pt, fill: colors.muted)[ماتریس ۵×۸ — ۴۰ آجر]
+      #text(dir: rtl, font: body-font, size: diagram-type.gap-label, fill: colors.muted)[ماتریس ۵×۸ — ۴۰ آجر]
     ]
   ]
 )
@@ -164,8 +164,8 @@
 #let hud-visual() = block(
   width: 100%,
   height: 64pt,
-  fill: rgb("F8FAFC"),
-  stroke: 0.6pt + colors.ink.lighten(50%),
+  fill: diagram.surface,
+  stroke: diagram-stroke.frame + colors.ink.lighten(50%),
   radius: 3pt,
   clip: true,
   [
@@ -182,26 +182,26 @@
 
     // Top HUD Bar
     #place(top + left, dx: cx, dy: cy,
-      rect(width: cw, height: 9pt, fill: rgb("F1F5F9"), stroke: (bottom: 0.5pt + colors.rule), radius: (top: 2pt)))
+      rect(width: cw, height: 9pt, fill: diagram.surface-raised, stroke: (bottom: 0.5pt + colors.rule), radius: (top: 2pt)))
     #place(top + left, dx: cx + 3pt, dy: cy + 1.5pt)[
-      #text(dir: rtl, font: body-font, size: 4.8pt, fill: colors.ink)[نوار: #text(fill: rgb("EF4444"))[جان ۳] | امتیاز ۱۰۰]
+      #text(dir: rtl, font: body-font, size: diagram-type.hud-title, fill: colors.ink)[نوار: #text(fill: diagram.hazard)[جان ۳] | امتیاز ۱۰۰]
     ]
 
     // Coordinate Origin (0,0)
     #place(top + left, dx: cx - 6pt, dy: cy - 7pt)[
-      #text(dir: rtl, font: body-font, size: 5.5pt, fill: colors.muted)[مبدا: #fa(0)، #fa(0)]
+      #text(dir: rtl, font: body-font, size: diagram-type.note, fill: colors.muted)[مبدا: #fa(0)، #fa(0)]
     ]
 
     // Dimensions 800 x 600
     #place(top + left, dx: cx + 14pt, dy: cy + 18pt)[
-      #text(dir: rtl, font: body-font, size: 6.2pt, fill: colors.ink, weight: "bold")[۸۰۰ × ۶۰۰ پیکسل]
+      #text(dir: rtl, font: body-font, size: diagram-type.label, fill: colors.ink, weight: "bold")[۸۰۰ × ۶۰۰ پیکسل]
     ]
 
     // Bottom fall line (below paddle)
     #place(top + left, dx: cx, dy: cy + ch - 1pt,
-      line(start: (0pt, 0pt), end: (cw, 0pt), stroke: (paint: rgb("EF4444"), dash: "dashed", thickness: 0.65pt)))
+      line(start: (0pt, 0pt), end: (cw, 0pt), stroke: (paint: diagram.hazard, dash: "dashed", thickness: 0.65pt)))
     #place(bottom + center, dy: -2pt)[
-      #text(dir: rtl, font: body-font, size: 5.6pt, fill: rgb("DC2626"))[کف بوم — مرز سقوط توپ]
+      #text(dir: rtl, font: body-font, size: diagram-type.dimension, fill: diagram.danger)[کف بوم — مرز سقوط توپ]
     ]
   ]
 )
@@ -265,7 +265,7 @@
   #entity-card(
     "توپ",
     code-inline("Ball"),
-    rgb("D97706"),
+    diagram.warning,
     [قطر ۱۶ \| شعاع ۸ \| تندی پایه ۶.۰ پیکسل/تیک],
     [دایره‌ای به قطر ۱۶ پیکسل. موقعیت آن گوشهٔ بالا-چپ جعبهٔ مرزی ۱۶×۱۶ است. با دیواره‌ها و آجرها، #code-inline("reverseX") و #code-inline("reverseY") مؤلفهٔ سرعت را برمی‌گردانند. بازتاب از سکو زاویه‌دار است و در بخش فیزیک توضیح داده شده است؛ بازتاب آینه‌ای ساده کافی نیست.],
     [در شروع هر دور توپ روی سکو قرار دارد؛ مثلاً در $(x_"paddle" + ۴۲, ۵۲۹)$، یعنی وسط سکو منهای شعاع توپ. با #code-inline("Space") پرتاب می‌شود. فیلدهای سرعت و موقعیت #code-inline("private") هستند. برای تغییر سرعت از سکو، از #code-inline("setVx")/#code-inline("setVy") یا متد #code-inline("bounceOffPaddle") استفاده کنید.],
@@ -277,7 +277,7 @@
   #entity-card(
     "آجرها",
     code-inline("Brick"),
-    rgb("059669"),
+    diagram.success,
     [ماتریس ۴۰ آجر (۵×۸) | ابعاد ۸۵×۲۵ پیکسل | فاصله ۶ پیکسل],
     [۴۰ آجر در ۵ سطر و ۸ ستون. هر آجر ۸۵ در ۲۵ پیکسل است و تا آجر بعدی ۶ پیکسل فاصله دارد. حاشیهٔ بالای شبکه ۶۰ پیکسل است. مکان آجر سطر $r$ و ستون $c$ از این فرمول به دست می‌آید: $x = ۳۹ + c times ۹۱$ و $y = ۶۰ + r times ۳۱$.],
     [هر آجر یک مستطیل مرزی#footnote[#en[AABB: Axis-Aligned Bounding Box]] و وضعیت تخریب #code-inline("private") دارد. متد #code-inline("hit") با اصابت، آجر را از بین می‌برد و ۱۰۰ امتیاز ثبت می‌کند.],
