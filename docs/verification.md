@@ -1,5 +1,27 @@
 # Verification record
 
+## Breakout Phase 2 card-layout rebuild (2026-12-05)
+
+Dense tables in the Phase 2 chapters were replaced with vertical `course-card` blocks: the brick types, the storage formats, the GUI platforms, the scoring rubric, and the state transitions. The transitions now sit under each state's card, which removed the orphaned last row of the old state table. The Phase 2 PDF was rebuilt with Typst 0.15.1 (`typst 0.15.1 (9dfd3a08)`) and produced 20 pages: the cover, the table of contents, and 18 content pages. Every page was rendered to PNG at 90 ppi with Typst's own export and viewed.
+
+Review fixes: the rubric shares were made bold and accent-coloured because the muted footer-size tag was hard to read; the bare «MVC» in the architecture and evaluation chapters now uses the Persian name with a footnote; and the wording «جدول» was removed from references to tables that no longer exist.
+
+Still open: three pages are sparse. Page 7 holds only the end of the brick chapter, page 9 holds the end of the explosion chapter, and page 20 holds the last three rubric cards and the closing note. Each chapter starts on a new page, so these spills follow from the chapter breaks. `pdffonts` was not run, so the bundled-font check is still unverified.
+
+```sh
+PATH="$HOME/.local/bin:$PATH" ./scripts/build.sh breakout-phase-02
+```
+
+## Breakout Phase 2 first draft build (2026-12-05)
+
+Built `breakout-phase-02.pdf` with Typst 0.15.1 (`typst 0.15.1 (9dfd3a08)`) from the pinned archive `typst-x86_64-unknown-linux-musl.tar.xz`, sha256 `a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c`. No published checksum was fetched for comparison. The build reported no warnings and produced 21 pages: the cover, the table of contents, and 19 content pages.
+
+Rendering used Typst's own PNG export at 110 ppi, because no PDF rasteriser or font inspector is installed. Every page was viewed. Fixes made during review: the level JSON sample was compacted so its brick rows no longer wrap; the Java Serialization row of the persistence table was missing a cell, so its columns had shifted; the state table's column widths were adjusted so `LEVEL_COMPLETED` no longer overflows its cell; and a page break now starts the rubric table. Still open: several chapters spill a few lines onto a nearly empty page (the explosion, brick, and state chapters), and the last row of the state transition table sits alone on its page. `pdffonts` was not run, so the bundled-font check remains unverified.
+
+```sh
+./scripts/build.sh breakout-phase-02
+```
+
 ## Breakout evaluation rubric and TA contacts (2026-10-27)
 
 The evaluation page (`src/documents/breakout/evaluation.typ`) no longer lists a separate 15-point oral-presentation row. The 100-point table is technical only: game feel 40, OOP architecture 40, code quality 20. Final phase score is technical score times $\alpha$, with $\alpha = 0.5 + 0.5 \cdot m/100$ unchanged. The presentation section explains what is assessed in the session and how $\alpha$ applies, without a static presentation barème.

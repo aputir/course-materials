@@ -85,3 +85,31 @@ Adobe's online whitepaper workflow was inspected but not installed or executed: 
 
 - Typst: Homebrew upgrade to 0.15.1; verified with `typst --version`.
 The initial conversion predated the current Git repository. The 2026-10-08 revision updates the same shared checkout and preserves earlier uncommitted document work. It creates no worktree, commits, or publication side effects. The design, plan, and verification records retain the decisions and progress.
+
+## Breakout Phase 2 first draft
+
+The Phase 2 source is the Persian PDF "2026-Fall - Google Docs", titled «فاز دوم — Breakout». The first draft is `src/documents/breakout-phase-02.typ` with chapters in `src/documents/breakout-phase-02/`, registered as `breakout-phase-02` in `scripts/build.sh`. It follows the Phase 1 structure, the shared theme, and the style guide. It reuses Phase 1's table-of-contents module unchanged. The cover is the standard cover without Phase 1's dark artwork; that exception was made for Phase 1 only.
+
+Mapping: the PDF's sections 1–9 become one chapter each, except section 7, which is split into persistence and leaderboard. Sections 10 and 11 share one chapter. Section 12 is split into delivery (12.1 and the Git workflow) and evaluation (12.2–12.4). The power-up and brick-scoring rules stay in their own chapters, and the chain-reward formula is shown as display math. The level JSON sample is a fenced `json` block, validated with a JSON parser as a 5×8 grid with `levelId` 3.
+
+Source reading: the PDF text layer is bidi-scrambled and drops half-spaces. Identifiers, file names, JSON keys, and table columns were taken from the rendered page. The state names are `MAIN_MENU`, `PLAYING`, `PAUSED`, `LEVEL_COMPLETED`, and `GAME_OVER`; the text layer showed reversed forms such as `MENU_MAIN`, `COMPLETED_LEVEL`, and `OVER_GAME`. Numbered lists whose numbers continue from earlier lists were renumbered: 21–23 became 1–3, 51–55 became 1–5, and 186–190 became 1–5. The explosion processing order was rewritten as seven steps from the rendered text. The yellow highlights are not reproduced. The line «نسخهٔ نهایی جهت بررسی و تصویب تیم آموزشی» is omitted from the student-facing document.
+
+Not carried over: the Phase 1 rules on individual work, the eLearn submission platform, the α oral-defense factor, the TA contact list, and the AI-use policy. The Phase 2 PDF does not state them, so they were not invented. The deadline and submission method are not in the source either; the document says so in a visible note.
+
+Source ambiguities, recorded and not resolved:
+- The level JSON sample includes `score`, but the text says the engine does not read it and derives base points from brick type and HP. The draft follows the text.
+- `ballSpeed` has no defined safe range. The speed-change rule needs per-level fields that the sample does not define.
+- The multi-brick rule mentions both full-destruction points and "points per hit". The scoring rule defines only the full-destruction value, so the draft uses that.
+- After `GAME_OVER`, restart goes to "the first level or the current level". The source does not choose.
+- Leaderboard write time differs. Section 7.3 records on each successful completion. The state table records on `LEVEL_COMPLETED` → `MAIN_MENU`. The draft keeps both wordings.
+- The power-up numbers 50%, 10 seconds, and two extra balls are examples. The key names and the life cap value are not given.
+- `m` in the O(m) bound is read as the number of grid cells. The source does not define it.
+- Bonus point values and the phase's point value are not stated; §12.4 gives percentages only.
+- The GAME_OVER transition in the states chapter says «الگوی متنی» (text pattern) after saving the score. The source does not explain it.
+- The source's ♥♥♥ life marker is not reproduced. The draft says «سه جان» instead, to avoid a glyph the bundled fonts may lack.
+- The package names `core`, `state`, `io`, and `ui` in the architecture chapter are examples written by the drafter. The source names only the layers.
+- The power-up example reads «۵۰ درصد», not the source's «٪۵۰». Typst 0.13 panicked on «٪» followed by a full stop, so the wording was changed. The value is an example, not a rule.
+
+Build: the draft compiles with Typst 0.15.1, which the pinned `@local/dorost:0.2.1` package requires. The installed Typst 0.13.0 cannot load it. The draft builds to 20 pages and every page was rendered to PNG and reviewed. Details are in `docs/verification.md`.
+
+Layout decision: dense tables were converted to vertical `course-card` blocks. The brick types, storage formats, GUI platforms, the state transitions (merged into each state's card), and the scoring rubric all use cards. The brick table's four columns were too narrow for the prose cells. Two labels were added by the drafter as card tags: «ساختاریافته و داده‌محور» and «ذخیرهٔ وضعیت زنده». The source has no such labels. Both are descriptive and can be removed.
