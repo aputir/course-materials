@@ -20,6 +20,7 @@ command -v zip >/dev/null 2>&1 || {
 
 pdf_names=(
   breakout-phase-01
+  breakout-phase-02
   debugging-ai-handout
   handout-template
   homework-template
