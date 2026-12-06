@@ -394,6 +394,7 @@
   show table: set text(size: type-scale.label)
   set table(stroke: 0.5pt + colors.rule, inset: (x: 8pt, y: 6pt))
   set footnote(numbering: "۱")
+  set footnote.entry(separator: line(length: 100%, stroke: 0.6pt + colors.rule), clearance: 1.2em, gap: spacing.label)
   set page(
     paper: "a4", margin: (x: document-style.margin-x, top: document-style.body-top, bottom: document-style.body-bottom),
     numbering: "۱",
@@ -417,8 +418,11 @@
       #set text(font: prose-fonts, lang: "fa", dir: rtl)
       #set align(right)
       #set par(spacing: 0pt)
-      #line(length: 100%, stroke: 0.6pt + colors.rule)
-      #v(spacing.label)
+      #let has-notes = query(footnote).any(f => f.location().page() == here().page())
+      #if not has-notes [
+        #line(length: 100%, stroke: 0.6pt + colors.rule)
+        #v(spacing.label)
+      ]
       #text(size: type-scale.footer, fill: colors.muted)[#meta.university #h(1fr) #fa(counter(page).get().first())]
     ],
     header-ascent: document-style.furniture-gap, footer-descent: document-style.furniture-gap,

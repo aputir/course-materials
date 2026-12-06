@@ -1,5 +1,9 @@
 # Verification record
 
+## Footnotes merged into the page footer (2026-12-06)
+
+Pages with footnotes used to end in two stacked sections, each with its own rule: Typst's short footnote separator with the entries, then the footer rule with the university name and page number. In `src/course/theme.typ` the footnote separator is now a full-width rule with the footer's stroke (`0.6pt + colors.rule`), with tighter clearance and gap. The footer draws its own rule only on pages with no footnotes. All twelve entries were rebuilt with `./scripts/build.sh all` (Typst 0.15.1). In `breakout-phase-02`, printed pages 3 (no footnotes), 14, 15 and 16 (with footnotes) were rendered to PNG and viewed. Each shows one rule, with any footnotes directly under it and the footer text below them. The other documents were not inspected page by page.
+
 ## Breakout Phase 2 card-layout rebuild (2026-12-05)
 
 Dense tables in the Phase 2 chapters were replaced with vertical `course-card` blocks: the brick types, the storage formats, the GUI platforms, the scoring rubric, and the state transitions. The transitions now sit under each state's card, which removed the orphaned last row of the old state table. The Phase 2 PDF was rebuilt with Typst 0.15.1 (`typst 0.15.1 (9dfd3a08)`) and produced 20 pages: the cover, the table of contents, and 18 content pages. Every page was rendered to PNG at 90 ppi with Typst's own export and viewed.
