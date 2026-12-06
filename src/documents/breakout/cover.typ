@@ -12,20 +12,22 @@
 #let art-h = 614 * scale-px
 // Text sizes were designed for a 130 mm canvas and scale with the wider one.
 #let text-k = art-w / 130mm
-#let art-bg = rgb("#0D1727")
+#let art-bg = dark-cover.page
 #let art-panel = rgb("#12223A")
-#let art-border = rgb("#2F5183")
+#let art-border = dark-cover.rule
 #let art-line = rgb("#4A9CBF")
 #let art-grid = rgb("#16263E")
-#let art-text = rgb("#E6F3FF")
-#let art-muted = rgb("#7F95B5")
-#let art-cyan = rgb("#5EC8F2")
+#let art-text = dark-cover.ink
+#let art-muted = dark-cover.muted
+#let art-cyan = dark-cover.accent
 #let art-gold = rgb("#FFD45E")
 #let art-teal = rgb("#4FB3AD")
 #let art-paddle = rgb("#6FD4A4")
+#let art-paddle-edge = rgb("#B6F2D6")
+#let art-ball-rim = rgb("#FFF1B8")
 #let art-dash = rgb("#8A9BB3")
 #let art-brick-rows = (
-  rgb("#E0604F"), rgb("#EE8F43"), rgb("#EFCF55"), rgb("#62B873"), rgb("#4FB3AD"),
+  rgb("#E0604F"), rgb("#EE8F43"), rgb("#EFCF55"), rgb("#62B873"), art-teal,
 )
 
 // Reference pixel → mm point, and game unit → reference pixel.
@@ -78,7 +80,7 @@
   ))
 }
 
-#let hud(body, fill: art-text, weight: "regular", size: 4.4pt) = text(
+#let hud(body, fill: art-text, weight: "regular", size: diagram-type.hud) = text(
   font: code-font, size: size * text-k, fill: fill, weight: weight, body,
 )
 
@@ -86,7 +88,7 @@
 #let panel(x, y, w, h, title, rows) = {
   at-px(x, y, rect(width: w * scale-px, height: h * scale-px, fill: art-panel,
     stroke: 0.4pt + art-border, radius: 2pt))
-  at-px(x + 9, y + 7, hud(size: 4.8pt, weight: "bold", fill: art-cyan)[#title])
+  at-px(x + 9, y + 7, hud(size: diagram-type.hud-title, weight: "bold", fill: art-cyan)[#title])
   for (i, row) in rows.enumerate() {
     let ry = y + 22 + i * 14
     if row.len() == 2 {
@@ -110,8 +112,8 @@
     #set text(lang: "en", dir: ltr, font: english-font)
 
     // Title block
-    #at-px(38, 26, hud(size: 6.2pt, weight: "bold")[BREAKOUT — GAME GEOMETRY & COLLISION MODEL])
-    #at-px(38, 50, hud(size: 4.4pt, fill: art-cyan)[Canvas 800 × 600 px · 4:3 · 60 Hz · origin top-left, y axis points down])
+    #at-px(38, 26, hud(size: diagram-type.label, weight: "bold")[BREAKOUT — GAME GEOMETRY & COLLISION MODEL])
+    #at-px(38, 50, hud(size: diagram-type.hud, fill: art-cyan)[Canvas 800 × 600 px · 4:3 · 60 Hz · origin top-left, y axis points down])
 
     // Play field: frame, faint grid and axis dimensions
     #for gx in range(100, 800, step: 100) {
@@ -130,9 +132,9 @@
     #arrow-head(P(26, 527), P(26, 545), 0.6pt + art-line)
     #place(top + left, dx: 12 * scale-px, dy: 330 * scale-px,
       rotate(-90deg, reflow: true)[#hud(fill: art-cyan)[600 px]])
-    #at-px(46, 86, hud(fill: art-muted, size: 4pt)[(0, 0)])
-    #at-px(46, 531, hud(fill: art-muted, size: 4pt)[(0, 600)])
-    #at-right(650, 531, hud(fill: art-muted, size: 4pt)[(800, 600)])
+    #at-px(46, 86, hud(fill: art-muted, size: diagram-type.micro)[(0, 0)])
+    #at-px(46, 531, hud(fill: art-muted, size: diagram-type.micro)[(0, 600)])
+    #at-right(650, 531, hud(fill: art-muted, size: diagram-type.micro)[(800, 600)])
     #at-px(42, 552, hud(fill: art-muted)[X_MIN = 0])
     #at-right(652, 552, hud(fill: art-muted)[X_MAX = 800])
 
@@ -148,10 +150,10 @@
     }
     #rect-game(676, 184, 85, 25, fill: none, stroke: (paint: art-text, dash: "dashed", thickness: 0.5pt))
     #at-px(580, 229, hud(fill: art-cyan, weight: "bold")[+100])
-    #at-px(596, 268, hud(fill: art-teal, size: 4pt)[destroyed])
+    #at-px(596, 268, hud(fill: art-teal, size: diagram-type.micro)[destroyed])
 
     // Paddle: 100 × 15 px at y = 545, centred at x = 400
-    #rect-game(350, 545, 100, 15, fill: art-paddle, radius: 1pt, stroke: 0.4pt + rgb("#B6F2D6"))
+    #rect-game(350, 545, 100, 15, fill: art-paddle, radius: 1pt, stroke: 0.4pt + art-paddle-edge)
     #at-px(296, 519, hud(fill: art-muted)[cx = 400])
     #at-px(388, 519, hud(fill: art-gold)[Δx = +35])
     #at-px(296, 534, hud(fill: art-cyan)[PADDLE 100 × 15 px])
@@ -191,7 +193,7 @@
     #let vel-tip-y = ball-y - 46 * 0.7431
     #arrow-head(G(ball-x + 9 * 0.6691, ball-y - 9 * 0.7431), G(vel-tip-x, vel-tip-y), 1.4pt + art-gold)
     #place(top + left, dx: GX(ball-x) * scale-px - 6.1 * scale-px, dy: GY(ball-y) * scale-px - 6.1 * scale-px,
-      circle(radius: 6.1 * scale-px, fill: art-gold, stroke: 0.4pt + rgb("#FFF1B8")))
+      circle(radius: 6.1 * scale-px, fill: art-gold, stroke: 0.4pt + art-ball-rim))
     #at-px(532, 352, hud(fill: art-gold, weight: "bold")[BALL r = 8 px])
     #at-px(532, 364, hud(fill: art-text)[|v| = hypot(vx, vy)])
     #at-px(580, 300, hud(fill: art-gold)[v = (vx, vy)])
@@ -231,7 +233,7 @@
     ))
 
     // Footer legend
-    #at-px(42, 598, hud(fill: art-muted, size: 3.8pt)[Dotted cyan = ball path after paddle hit · dashed grey = incoming path · yellow = velocity / angle])
+    #at-px(42, 598, hud(fill: art-muted, size: diagram-type.legend)[Dotted cyan = ball path after paddle hit · dashed grey = incoming path · yellow = velocity / angle])
   ]))
 
   v(2.5mm)

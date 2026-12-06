@@ -19,13 +19,13 @@
   #v-card(
     "پیکربندی گیت‌ایگنور",
     code-inline(".gitignore"),
-    rgb("10B981"),
+    diagram.success-bright,
     [فایل‌های خروجی کامپایل با پسوند #code-inline(".class")، فایل‌های موقت سیستم‌عامل و تنظیمات محیط توسعه#footnote[#en[IDE: Integrated Development Environment]] را در #code-inline(".gitignore") قرار دهید تا مخزن تمیز بماند.]
   )
   #v-card(
     "کامیت‌های معنادار و استاندارد",
     en[Conventional Commits],
-    rgb("F59E0B"),
+    diagram.warning-bright,
     [هر تغییر را با یک پیشوند استاندارد ثبت کنید، مثل #code-inline("feat:")، #code-inline("fix:") یا #code-inline("refactor:"). با این کار تاریخچهٔ پروژه قابل فهم می‌ماند.]
   )
 
@@ -47,7 +47,7 @@
   #v-card(
     "مکانیک اصابت و انهدام آجرها",
     "",
-    rgb("10B981"),
+    diagram.success-bright,
     [آجری که توپ به آن بخورد فوراً حذف می‌شود، توپ بازتاب می‌کند و ۱۰۰ امتیاز به بازیکن اضافه می‌شود.]
   )
 

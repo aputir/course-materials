@@ -19,9 +19,12 @@ command -v zip >/dev/null 2>&1 || {
 }
 
 pdf_names=(
+  breakout-phase-01
+  debugging-ai-handout
   handout-template
   homework-template
   hw1
+  java-fundamentals-handout
   project-phase-template
   slides-template
   typography-proof
