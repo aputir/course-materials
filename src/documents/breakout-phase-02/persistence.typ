@@ -24,7 +24,7 @@
 
   #course-card([سریال‌سازی جاوا#footnote[#en[Java Serialization]]], rgb("1B8755"), tag: [ذخیرهٔ وضعیت زنده])[
     - *موارد استفادهٔ دقیق در پروژه:* ذخیره و بازیابی کامل وضعیت زنده و جاری بازی، یعنی قابلیت ذخیره و بازیابی در میانهٔ اجرا.
-    - *ابزارها و فایل‌های پیشنهادی:* #code-inline("ObjectOutputStream") / #code-inline("ObjectInputStream")؛ فایل #code-inline("saves/savegame.ser")
+    - *ابزارها و فایل‌های پیشنهادی:* #code-inline("ObjectOutputStream") و #code-inline("ObjectInputStream")؛ فایل #code-inline("saves/savegame.ser")
     - *دلیل انتخاب:* ثبت سریع و دقیق اشیای منطقی بازی شامل موقعیت‌ها، سرعت‌ها و تایمرهای فعال.
   ]
 
@@ -32,6 +32,7 @@
 
   تمام داده‌هایی که برنامه در طول اجرا می‌نویسد و باید بین اجراها باقی بمانند، به‌جز ذخیرهٔ وضعیت زنده، در یک فایل #en[SQLite] نگهداری می‌شوند. طرح حداقلی جدول‌ها به شکل زیر است. می‌توانید ستون یا جدول اضافه کنید، اما نام و معنای ستون‌های زیر را حفظ کنید.
 
+  #block(breakable: false)[
   ```sql
   CREATE TABLE IF NOT EXISTS players (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -41,7 +42,11 @@
     total_score      INTEGER NOT NULL DEFAULT 0,
     bricks_broken    INTEGER NOT NULL DEFAULT 0
   );
+  ```
+  ]
 
+  #block(breakable: false)[
+  ```sql
   CREATE TABLE IF NOT EXISTS level_results (
     id                     INTEGER PRIMARY KEY AUTOINCREMENT,
     player_id              INTEGER NOT NULL REFERENCES players(id),
@@ -50,12 +55,17 @@
     completion_duration_ms INTEGER NOT NULL,
     completed_at           TEXT    NOT NULL
   );
+  ```
+  ]
 
+  #block(breakable: false)[
+  ```sql
   CREATE TABLE IF NOT EXISTS high_score (
     id    INTEGER PRIMARY KEY CHECK (id = 1),
     score INTEGER NOT NULL
   );
   ```
+  ]
 
   - *جدول #code-inline("high_score"):* در اولین اجرا این جدول خالی است؛ بنابراین #code-inline("loadHighScore()") در نبود رکورد مقدار #code-inline("0") برمی‌گرداند و #code-inline("saveHighScore(int score)") باید با دستور جایگزین‌شونده مانند #code-inline("INSERT OR REPLACE INTO high_score (id, score) VALUES (1, ?)") بنویسد، نه یک #code-inline("UPDATE") ساده.
   - *ایجاد خودکار:* در اولین اجرا، اگر فایل پایگاه داده یا پوشهٔ #code-inline("data") وجود نداشته باشد، برنامه آن را می‌سازد و جدول‌ها را با #code-inline("CREATE TABLE IF NOT EXISTS") ایجاد می‌کند. پایگاه دادهٔ خالی، یعنی بدون بازیکن و بدون رکورد، یک وضعیت معتبر است.
@@ -74,8 +84,8 @@
   - شناسهٔ بازیکن، یعنی #code-inline("players.id")
   - شمارهٔ مرحلهٔ فعلی
   - وضعیت پیش از توقف: #code-inline("READY") یا #code-inline("RUNNING")
-  - فهرست آجرهای باقی‌مانده: نوع، مختصات و مقاومت فعلی هر آجر
-  - موقعیت و بردار سرعت تمام توپ‌های فعال
+  - فهرست آجرهای باقی‌مانده: نوع، مختصات و مقاومت اولیه و فعلی هر آجر
+  - موقعیت و بردار سرعت تمام توپ‌های فعال، همراه با مقدار #code-inline("ballSpeed") مرحله (برای پرتاب پس از بارگذاری در وضعیت #code-inline("READY"))
   - موقعیت و عرض فعلی سکو
   - امتیاز کل تا این لحظه، امتیاز کسب‌شده در همین مرحله و تعداد آجرهای شکسته‌شده در همین مرحله
   - تعداد جان‌ها
@@ -84,12 +94,12 @@
   همچنین مقدار تجمعی زمان فعال مرحله، که در بخش آمار توضیح داده شده است، باید همراه وضعیت بازی ذخیره و بازیابی شود.
 
   #note[رفتار مورد انتظار پس از بارگذاری][
-    پس از بارگذاری فایل ذخیره، بازی دقیقاً با همان چینش آجرهای باقی‌مانده، همان امتیاز و جان‌ها و وضعیت پاورآپ‌ها بازیابی می‌شود. بازی پس از بارگذاری در وضعیت #code-inline("PAUSED") قرار می‌گیرد تا بازیکن غافلگیر نشود. با گزینهٔ ادامه، بازی به وضعیت ذخیره‌شدهٔ پیش از توقف برمی‌گردد. اگر بازیکن ذخیره‌شده در پایگاه داده وجود نداشته باشد (برخلاف خطای دسترسی به پایگاه داده در حین بازی)، پیام مناسب نمایش داده می‌شود و بازی در #code-inline("MAIN_MENU") می‌ماند.
+    پس از بارگذاری فایل ذخیره، بازی دقیقاً با همان چینش آجرهای باقی‌مانده، همان امتیاز و جان‌ها و وضعیت پاورآپ‌ها بازیابی می‌شود و بازیکن فعال جلسه به #code-inline("players.id") ذخیره‌شده تغییر می‌کند. بازی پس از بارگذاری در وضعیت #code-inline("PAUSED") قرار می‌گیرد تا بازیکن غافلگیر نشود. با گزینهٔ ادامه، بازی به وضعیت ذخیره‌شدهٔ پیش از توقف برمی‌گردد. اگر بازیکن ذخیره‌شده در پایگاه داده وجود نداشته باشد (برخلاف خطای دسترسی به پایگاه داده در حین بازی)، پیام مناسب نمایش داده می‌شود و بازی در #code-inline("MAIN_MENU") می‌ماند.
   ]
 
   == محدودیت‌ها و شرایط خاص
 
-  - *ممنوعیت ذخیرهٔ اجزای گرافیکی و فهرست ناظران:* هیچ‌یک از کلاس‌های کتابخانهٔ گرافیکی، مانند #code-inline("JPanel") و #code-inline("Timer") در #en[Swing] یا #code-inline("GraphicsProgram") در #en[ACM]، نباید سریالی شوند. همچنین فهرست #code-inline("GameObserver") در مدل به اجزای نما اشاره دارد؛ بنابراین یا یک شیء انتقال داده#footnote[#en[DTO: Data Transfer Object]] جداگانه مانند #code-inline("GameStateSnapshot") را سریالی کنید، یا فیلد ناظران را #code-inline("transient") بگذارید تا خطای #code-inline("NotSerializableException") رخ ندهد. تعریف #code-inline("serialVersionUID") در کلاس‌های سریالی توصیه می‌شود.
+  - *ممنوعیت ذخیرهٔ اجزای گرافیکی و فهرست ناظران:* هیچ‌یک از کلاس‌های کتابخانهٔ گرافیکی، مانند #code-inline("JPanel") و #code-inline("Timer") در #en[Swing] یا #code-inline("GraphicsProgram") در #en[ACM]، نباید سریالی شوند. همچنین فهرست #code-inline("GameObserver") در مدل به اجزای نما اشاره دارد؛ بنابراین پیشنهاد می‌شود یک شیء انتقال داده#footnote[#en[DTO: Data Transfer Object]] جداگانه مانند #code-inline("GameStateSnapshot") را سریالی کنید تا خطای #code-inline("NotSerializableException") رخ ندهد (اگر فیلد ناظران را #code-inline("transient") بگذارید، پس از بازیابی مقدار آن #code-inline("null") می‌شود و باید فهرست و ناظران آن را دوباره مقداردهی کنید). تعریف #code-inline("serialVersionUID") در کلاس‌های سریالی توصیه می‌شود.
   - *مدیریت خطای فایل ذخیره:* در صورت نبود فایل ذخیره، خراب بودن فایل، یافت‌نشدن کلاس #code-inline("ClassNotFoundException") یا ناسازگاری نسخهٔ کلاس‌ها مانند #code-inline("InvalidClassException") و سایر خطاهای #code-inline("IOException")، برنامه نباید متوقف شود؛ بلکه باید خطا را به شکل ایمن مدیریت کرده و پیام مناسب را نمایش دهد.
   - *مدیریت خطای پایگاه داده:* اگر باز کردن پایگاه داده یا اجرای یک پرس‌وجو با #code-inline("SQLException") شکست بخورد، برنامه نباید متوقف شود. پیام مناسب نمایش داده می‌شود و بازی بدون ثبت آمار ادامه پیدا می‌کند.
 ]

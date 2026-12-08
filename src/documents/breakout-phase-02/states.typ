@@ -9,7 +9,7 @@
   #v(2pt)
   #text(dir: rtl, size: 6.5pt, fill: diagram.text-body)[#sub]
 ]
-#let flow-arrow(label, clr: diagram.info-strong, glyph: "→") = align(center + horizon)[
+#let flow-arrow(label, clr: diagram.info-strong, glyph: $arrow.r$) = align(center + horizon)[
   #text(size: 11pt, fill: clr)[#glyph] \
   #v(1pt)
   #text(dir: rtl, size: 6pt, fill: clr, weight: "bold")[#label]
@@ -25,17 +25,17 @@
       [], [], [], [],
       state-node("PAUSED", [توقف و ذخیره], diagram.warning, diagram.warning-tint), [], [],
       [], [], [], [],
-      flow-arrow([#code-inline("P") / #code-inline("Esc")], clr: diagram.warning, glyph: "↕"), [], [],
+      flow-arrow([#code-inline("P") یا #code-inline("Esc")], clr: diagram.warning, glyph: $arrow.t.b$), [], [],
       state-node("MAIN_MENU", [منو و مراحل], diagram.info, diagram.info-tint),
       flow-arrow([شروع]),
       state-node("READY", [توپ روی سکو], diagram.info, diagram.info-tint),
-      flow-arrow([#code-inline("Space") / خروج], glyph: "⇄"),
+      flow-arrow([#code-inline("Space") و باخت توپ], glyph: $arrow.r.l$),
       state-node("RUNNING", [حلقهٔ ۶۰ هرتز], diagram.info-strong, diagram.info-wash),
       flow-arrow([تکمیل مرحله], clr: diagram.success),
       state-node("LEVEL_COMPLETED", [پایان مرحله], diagram.success, diagram.success-tint),
       [], [], [], [],
-      flow-arrow([اتمام جان‌ها], clr: diagram.danger, glyph: "↓"), [],
-      flow-arrow([آخرین مرحله], clr: diagram.success, glyph: "↓"),
+      flow-arrow([اتمام جان‌ها], clr: diagram.danger, glyph: $arrow.b$), [],
+      flow-arrow([آخرین مرحله], clr: diagram.success, glyph: $arrow.b$),
       [], [], [], [],
       state-node("GAME_OVER", [باخت بازی], diagram.danger, diagram.danger-tint), [],
       state-node("VICTORY", [پیروزی کامل], diagram.success, diagram.success-tint),
@@ -56,7 +56,7 @@
     صفحهٔ ورودی برنامه با دسترسی به شروع بازی جدید، انتخاب مرحله، بارگذاری بازی ذخیره‌شده، مشاهدهٔ آمار و امتیازهای برتر و خروج.
 
     *انتقال‌های خروجی:*
-    - به #code-inline("READY") با بازی جدید (مرحلهٔ اول) یا انتخاب یک مرحله: مرحله از #code-inline("JSON") بارگذاری می‌شود، امتیاز صفر و جان‌ها برابر مقدار اولیه می‌شوند و توپ روی سکو قرار می‌گیرد.
+    - به #code-inline("READY") با بازی جدید (مرحلهٔ اول) یا انتخاب یک مرحله: مرحله از #en[JSON] بارگذاری می‌شود، امتیاز صفر و جان‌ها برابر مقدار اولیه می‌شوند و توپ روی سکو قرار می‌گیرد.
     - به #code-inline("PAUSED") با گزینهٔ بارگذاری بازی: وضعیت ذخیره‌شده بازیابی می‌شود و بازی متوقف می‌ماند تا بازیکن با گزینهٔ ادامه به بازی برگردد. اگر فایل ذخیره وجود نداشته باشد یا خراب باشد، پیام مناسب نمایش داده می‌شود و بازی در #code-inline("MAIN_MENU") می‌ماند.
     - پایان برنامه با گزینهٔ خروج: پنجره و برنامه بسته می‌شوند.
   ]
@@ -67,6 +67,7 @@
     *انتقال‌های خروجی:*
     - به #code-inline("RUNNING") با فشردن #code-inline("Space"): پرتاب توپ و شروع شبیه‌سازی.
     - به #code-inline("PAUSED") با فشردن #code-inline("P") یا #code-inline("Esc").
+    - به #code-inline("READY") با فشردن #code-inline("R"): بازی تازه از مرحلهٔ اول.
   ]
 
   #course-card("RUNNING", rgb("1B8755"), tag: [همان وضعیت فاز اول])[
@@ -74,17 +75,19 @@
 
     *انتقال‌های خروجی:*
     - به #code-inline("PAUSED") با فشردن #code-inline("P") یا #code-inline("Esc"): توقف حلقهٔ فیزیک و تایمر پاورآپ‌ها.
-    - به #code-inline("READY") با خروج آخرین توپ از پایین صفحه، وقتی هنوز جان باقی مانده است: یک جان کم می‌شود و توپ تازه روی سکو قرار می‌گیرد.
+    - به #code-inline("READY") با خروج آخرین توپ از پایین صفحه، وقتی هنوز جان باقی مانده است: یک جان کم می‌شود، پاورآپ‌های فعال و در حال سقوط پاک‌سازی می‌شوند، عرض سکو به حالت استاندارد برمی‌گردد و توپ تازه روی سکو قرار می‌گیرد.
     - به #code-inline("GAME_OVER") با خروج آخرین توپ و صفر شدن جان‌ها.
     - به #code-inline("LEVEL_COMPLETED") با نابودی تمام آجرهای مرحله، پس از پایان کامل پردازش انفجارها.
+    - به #code-inline("READY") با فشردن #code-inline("R"): بازی تازه از مرحلهٔ اول.
   ]
 
   #course-card("PAUSED", colors.ink, tag: [همان وضعیت فاز اول])[
     توقف موقت بازی با حفظ کامل وضعیت جاری، همراه با گزینه‌های ادامهٔ بازی، ذخیرهٔ بازی و بازگشت به منوی اصلی.
 
     *انتقال‌های خروجی:*
-    - به وضعیت پیش از توقف، یعنی #code-inline("READY") یا #code-inline("RUNNING")، با انتخاب ادامه یا فشردن #code-inline("P") / #code-inline("Esc"): ادامهٔ دقیق بازی و تایمرها از همان لحظهٔ توقف. برای بازی بارگذاری‌شده، وضعیت پیش از توقف از فایل ذخیره خوانده می‌شود.
-    - در همین وضعیت با گزینهٔ ذخیره: فایل ذخیره نوشته می‌شود و بازی در #code-inline("PAUSED") می‌ماند.
+    - به وضعیت پیش از توقف، یعنی #code-inline("READY") یا #code-inline("RUNNING")، با انتخاب ادامه یا فشردن #code-inline("P") یا #code-inline("Esc"): ادامهٔ دقیق بازی و تایمرها از همان لحظهٔ توقف. برای بازی بارگذاری‌شده، وضعیت پیش از توقف از فایل ذخیره خوانده می‌شود.
+    - در همین وضعیت با گزینهٔ ذخیره یا کلید #code-inline("S"): فایل ذخیره نوشته می‌شود و بازی در #code-inline("PAUSED") می‌ماند.
+    - به #code-inline("READY") با فشردن #code-inline("R"): بازی تازه از مرحلهٔ اول.
     - به #code-inline("MAIN_MENU") با انتخاب بازگشت به منو: رهاسازی منابع جلسهٔ جاری. پیشرفت ذخیره‌نشده از بین می‌رود.
   ]
 
@@ -106,7 +109,7 @@
   ]
 
   #course-card("VICTORY", rgb("1B8755"), tag: [همان وضعیت فاز اول، این بار برای پایان همهٔ مراحل])[
-    پس از تکمیل آخرین مرحله فعال می‌شود. پیام تبریک، امتیاز کل و آمار بازی نمایش داده می‌شود و اگر امتیاز از بالاترین رکورد بیشتر باشد، از طریق #code-inline("HighScoreStorage") ذخیره می‌شود.
+    پس از تکمیل آخرین مرحله فعال می‌شود. پیام تبریک، امتیاز کل و آمار بازی نمایش داده می‌شود (بالاترین رکورد پیش‌تر هنگام ورود به #code-inline("LEVEL_COMPLETED") از طریق #code-inline("HighScoreStorage") بررسی و ذخیره شده است).
 
     *انتقال‌های خروجی:*
     - به #code-inline("MAIN_MENU") با انتخاب بازگشت به منو.
@@ -133,9 +136,9 @@
       s("READY"), [#s("Space")], s("RUNNING"), [پرتاب توپ],
       s("READY"), [#s("P") یا #s("Esc")], s("PAUSED"), [ثبت #s("READY") به‌عنوان وضعیت پیش از توقف],
       s("RUNNING"), [#s("P") یا #s("Esc")], s("PAUSED"), [توقف فیزیک، تایمر پاورآپ‌ها و زمان فعال],
-      s("RUNNING"), [خروج آخرین توپ، جان باقی است], s("READY"), [کسر یک جان، توپ تازه روی سکو],
+      s("RUNNING"), [خروج آخرین توپ، جان باقی است], s("READY"), [کسر یک جان، پاک‌سازی پاورآپ‌ها، توپ تازه روی سکو],
       s("RUNNING"), [خروج آخرین توپ، جان صفر است], s("GAME_OVER"), [افزودن #s("bricks_broken") و ثبت بالاترین رکورد],
-      s("RUNNING"), [نابودی همهٔ آجرهای تخریب‌پذیر پس از پایان انفجارها], s("LEVEL_COMPLETED"), [ثبت رکورد مرحله، آمار و بالاترین رکورد در تراکنش],
+      s("RUNNING"), [نابودی همهٔ آجرهای تخریب‌پذیر پس از پایان انفجارها], s("LEVEL_COMPLETED"), [ثبت رکورد مرحله و آمار در تراکنش؛ به‌روزرسانی #s("high_score")],
       s("PAUSED"), [ادامه، #s("P") یا #s("Esc")], [وضعیت پیش از توقف], [ادامهٔ تایمرها از همان لحظه],
       s("PAUSED"), [ذخیرهٔ بازی یا کلید #s("S")], s("PAUSED"), [نوشتن #s("saves/savegame.ser")],
       s("PAUSED"), [بازگشت به منو], s("MAIN_MENU"), [پیشرفت ذخیره‌نشده از بین می‌رود],

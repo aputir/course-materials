@@ -23,37 +23,48 @@
   number: "02",
 )
 
-#set par(justify: true)
-
 #breakout-toc-page()
 #pagebreak()
 
 #breakout-rules-page()
 
 #breakout-phase2-goals-page()
+#pagebreak()
 
 #breakout-phase2-levels-page()
+#pagebreak()
 
 #breakout-phase2-bricks-page()
+#pagebreak()
 
 #breakout-phase2-explosion-page()
+#pagebreak()
 
 #breakout-phase2-powerups-page()
+#pagebreak()
 
 #breakout-phase2-states-page()
+#pagebreak()
 
 #breakout-phase2-persistence-page()
+#pagebreak()
 
 #breakout-phase2-leaderboard-page()
+#pagebreak()
 
 #breakout-phase2-gui-page()
+#pagebreak()
 
 #breakout-phase2-architecture-page()
+#pagebreak()
 
 #breakout-phase2-bonus-page()
+#pagebreak()
 
 #breakout-phase2-milestones-page()
+#pagebreak()
 
 #breakout-phase2-delivery-page()
+#pagebreak()
 
 #breakout-phase2-evaluation-page()
