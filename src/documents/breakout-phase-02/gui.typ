@@ -13,11 +13,11 @@
     بدون #en[ACM]، با #code-inline("JPanel")، #code-inline("Timer") و نقاشی دستی کار کنید. بافر دوگانه را خودتان مدیریت می‌کنید.
   ]
 
-  #course-card([#en[JavaFX]], rgb("1B8755"), tag: [نسخهٔ جاوا: #en[17] یا #en[21]])[
+  #course-card([#en[JavaFX]], diagram.controller, tag: [نسخهٔ جاوا: #en[17] یا #en[21]])[
     از #code-inline("Canvas") یا #code-inline("Pane") استفاده کنید. ماژول‌های #en[JavaFX] باید جداگانه به پروژه اضافه شوند.
   ]
 
-  #course-card([#en[Processing]], rgb("B45309"), tag: [نسخهٔ جاوا: #en[17]])[
+  #course-card([#en[Processing]], diagram.warning-deep, tag: [نسخهٔ جاوا: #en[17]])[
     از حالت #en[Java] با #code-inline("setup") و #code-inline("draw") استفاده کنید و معماری مدل-نما-کنترل‌گر را جداگانه رعایت کنید.
   ]
 
@@ -25,9 +25,9 @@
 
   == ثبات رفتار فیزیکی هستهٔ فاز اول
 
-  - سرعت افقی سکو باید ثابت و برابر ۸ پیکسل در هر تیک باشد. با نگه‌داشتن کلید چپ یا راست، سکو در هر تیک همین مقدار جابه‌جا می‌شود. شتاب‌گیری، کاهش تدریجی سرعت یا تغییر سرعت بر اساس مدت فشردن کلید در نظر گرفته نمی‌شود. حرکت در بازهٔ مجاز صفحه محدود#footnote[#en[Clamp]] می‌شود.
+  - سرعت افقی سکو باید ثابت و برابر ۸ پیکسل در هر تیک باشد. با نگه‌داشتن کلید چپ یا راست، سکو در هر تیک همین مقدار جابه‌جا می‌شود. شتاب‌گیری، کاهش تدریجی سرعت یا تغییر سرعت بر اساس مدت فشردن کلید در نظر گرفته نمی‌شود. حرکت در بازهٔ مجاز صفحه محدود می‌شود.
   - پاورآپ #code-inline("LongPaddle") فقط عرض سکو را تغییر می‌دهد و سرعت حرکت آن را تغییر نمی‌دهد. این رفتار باید با فاز اول یکسان بماند.
-  - کنترل‌های چپ و راست، #code-inline("Space") برای پرتاب توپ در وضعیت #code-inline("READY")، #code-inline("P") برای توقف و #code-inline("R") برای شروع مجدد حفظ شوند. افزودن #code-inline("Esc") به‌عنوان میان‌بر توقف مجاز است.
+  - کنترل‌های چپ و راست، #code-inline("Space") برای پرتاب توپ در وضعیت #code-inline("READY")، #code-inline("P") یا #code-inline("Esc") برای توقف و #code-inline("R") برای شروع مجدد حفظ شوند.
 
   == حلقهٔ بازی: تیک منطقی و فریم تصویر — اختیاری
 
@@ -38,24 +38,32 @@
   #block(breakable: false)[
   ```java
   final long TICK_NANOS = 1_000_000_000L / 60;
-  final long MAX_DELTA  = 5 * TICK_NANOS;
+  final long MAX_DELTA = 5 * TICK_NANOS;
   long previous = System.nanoTime(), lag = 0;
   // running must be volatile when stopped from the EDT
   while (running) {
       long now = System.nanoTime();
-      lag += Math.min(now - previous, MAX_DELTA);
+      lag += Math.min(Math.max(0L, now - previous), MAX_DELTA);
       previous = now;
-      boolean updated = false;
-      while (lag >= TICK_NANOS) {
-          SwingUtilities.invokeLater(engine::update);
-          lag -= TICK_NANOS;
-          updated = true;
+      if (lag >= TICK_NANOS) {
+          try {
+              SwingUtilities.invokeAndWait(() -> {
+                  while (lag >= TICK_NANOS && running) {
+                      engine.update();
+                      lag -= TICK_NANOS;
+                  }
+                  view.repaint();
+              });
+          } catch (InterruptedException e) {
+              Thread.currentThread().interrupt();
+              break;
+          } catch (InvocationTargetException e) {
+              throw new RuntimeException(e.getCause());
+          }
       }
-      if (updated) {
-          view.repaint();
-      }
+      long sleepMs = Math.max(1L, (TICK_NANOS - lag) / 1_000_000L);
       try {
-          Thread.sleep(1);
+          Thread.sleep(sleepMs);
       } catch (InterruptedException e) {
           Thread.currentThread().interrupt();
           break;
@@ -64,7 +72,7 @@
   ```
   ]
 
-  توجه کنید که در #en[Swing] به‌روزرسانی و رسم باید در رشتهٔ #en[EDT] انجام شود (مانند نمونهٔ بالا یا با #code-inline("javax.swing.Timer")) تا تداخل هم‌زمانی رخ ندهد. در صورت نمایش پنجرهٔ خطای مسدودکننده روی #en[EDT]، حلقهٔ پس‌زمینه را متوقف کنید یا از #code-inline("javax.swing.Timer") استفاده کنید تا تیک‌ها در صف انباشته نشوند.
+  توجه کنید که در #en[Swing] به‌روزرسانی و رسم باید در رشتهٔ #en[EDT] انجام شود (مانند نمونهٔ بالا با #code-inline("invokeAndWait") برای جلوگیری از انباشته‌شدن تیک‌ها در صف، یا با #code-inline("javax.swing.Timer")) تا تداخل هم‌زمانی رخ ندهد. در صورت نمایش پنجرهٔ خطای مسدودکننده روی #en[EDT]، حلقهٔ پس‌زمینه را متوقف کنید یا از #code-inline("javax.swing.Timer") استفاده کنید.
 
   == ثبات هندسهٔ هسته
 
@@ -92,16 +100,16 @@
 
   #course-card("نمای ۲: صفحهٔ اجرای بازی و تفکیک آجرها", colors.ink, tag: code-inline("RUNNING"))[
     - نمایش پاورآپ‌ها
-    - جان‌ها: سه جان
+    - جان‌ها: ۳
     - امتیاز: ۵۰۰
     - بالاترین رکورد، مانند نوار وضعیت فاز اول
-    - مرحله: ۲ از ۳
+    - مرحله: ۲ از ۳ (رتبهٔ مرحلهٔ جاری در فهرست مرتب‌شدهٔ مراحل)
     - آجرها با نمایش نوع و مقاومت: آجر ساده، آجر چندضربه‌ای با مقاومت ۲ یا ۳، و آجر انفجاری با نماد #code-inline("*")
     - سکوی بازیکن، توپ در حال حرکت و پاورآپ در حال سقوط
     - راهنما: کلیدهای چپ و راست برای حرکت سکو، کلید #code-inline("P") یا #code-inline("Esc") برای توقف بازی
   ]
 
-  #course-card("نمای ۳: پنجره‌های توقف و پایان مرحله", rgb("1B8755"))[
+  #course-card("نمای ۳: پنجره‌های توقف و پایان مرحله", diagram.controller)[
     - *وضعیت #code-inline("PAUSED"):* بازی متوقف شده است؛ وضعیت بازی و تایمر پاورآپ‌ها متوقف شده‌اند. دکمه‌ها: #en[Resume]، #en[Save Game] و #en[Main Menu].
     - *وضعیت #code-inline("LEVEL_COMPLETED"):* مرحله تکمیل شده است؛ امتیاز مرحله: ۲۴۰۰؛ آجرهای تخریب‌شده: ۲۴. دکمه‌ها: #en[Next Level] (در مرحلهٔ آخر برای رفتن به #code-inline("VICTORY")، مانند #en[Finish]) و #en[Main Menu].
   ]

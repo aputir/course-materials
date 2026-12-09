@@ -76,8 +76,8 @@
   #set align(left)
   #dorost-ltr[#body]
 ]
-#let code-inline(value) = box(text(font: code-font, lang: "en")[
-  #dorost-code-inline(value, font: code-font, size: 0.86em / 0.8)
+#let code-inline(value) = box(text(font: code-font, lang: "en", dir: ltr)[
+  \u{2066}#dorost-code-inline(value, font: code-font, size: 0.86em / 0.8)\u{2069}
 ])
 #let code-block(value, lang: "java") = raw(value, block: true, lang: lang)
 #let example-columns(right-body, left-body) = grid(
